@@ -42,8 +42,9 @@ from gymforge.envs import (
 )
 from gymforge.generation import TaskGenerator
 from gymforge.evaluation import Evaluator
+from gymforge.robustness.environment import AggregateEnvironment, aggregate_task
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"
 
 __all__ = [
     # core
@@ -64,6 +65,8 @@ __all__ = [
     "TaskGenerator",
     # evaluation
     "Evaluator",
+    "AggregateEnvironment",
+    "aggregate_task",
     "__version__",
 ]
 
@@ -72,3 +75,4 @@ register("bash", BashEnvironment, version="v1")
 register("filesystem", FileSystemEnvironment, version="v1")
 register("editor", EditorEnvironment, version="v1")
 register("pipeline", PipelineEnvironment, version="v1")
+register("aggregate", AggregateEnvironment, version="v1")
