@@ -83,9 +83,9 @@ class Challenge:
     def evaluate(self) -> dict:
         self._require("frozen")
         panel = build_panel(self._id, self._task.family, self._secret)
+        from .evaluation import evaluate_program
         # Private results remain internal until all frozen submissions finish.
-        self._results = {name: {"program_sha256": program.sha256,
-                               "outputs": [program.run(c.inputs) for c in panel.cases]}
+        self._results = {name: evaluate_program(program, panel)
                          for name, program in self._submissions.items()}
         self._phase = "evaluated"
         self._event("evaluate", {"count": len(self._results), "results_sha256": digest(self._results)})
