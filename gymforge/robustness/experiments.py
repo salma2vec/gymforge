@@ -70,8 +70,10 @@ def summarize(trials: list[dict]) -> dict:
     for method in METHODS[:-1]:
         differences = [v[method][0]/v[method][1]-v["anchored_all"][0]/v["anchored_all"][1]
                        for _, v in sorted(blocks.items())]
-        mean = sum(differences)/len(differences)
-        mcse = (math.sqrt(sum((x-mean)**2 for x in differences)/(len(differences)-1)/len(differences))
+        # math.fsum is explicit across Python3.11/3.12; built-in sum changed its
+        # float summation algorithm in3.12 and altered archived report digests.
+        mean = math.fsum(differences)/len(differences)
+        mcse = (math.sqrt(math.fsum((x-mean)**2 for x in differences)/(len(differences)-1)/len(differences))
                 if len(differences) > 1 else None)
         paired[method+"_minus_anchored_all"] = {
             "unit": "seed_block_false_acceptance_fraction", "seed_blocks": len(differences),

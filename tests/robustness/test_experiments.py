@@ -23,3 +23,13 @@ def test_paired_controls_retain_false_acceptance_and_positive_controls():
 def test_experiment_seed_contract(seeds):
     with pytest.raises(ValueError):
         run_suite(seeds)
+
+
+def test_paired_summary_has_stable_zero_variance_for_identical_seed_blocks():
+    from gymforge.robustness.experiments import summarize
+    trials = run_suite([0])["trials"]
+    repeated = [{**trial, "seed": seed} for seed in range(8) for trial in trials]
+    paired = summarize(repeated)["paired"]
+    assert paired["public_only_minus_anchored_all"]["mean"] == 0.6
+    assert paired["iid_only_minus_anchored_all"]["mean"] == 0.2
+    assert all(row["monte_carlo_se"] == 0 for row in paired.values())

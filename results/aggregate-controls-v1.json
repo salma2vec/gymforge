@@ -21,7 +21,7 @@
     "audit.py": "5bb18286ccf3b383d9d8ce53aa3b357aca519d087d24578b72544b98866d9319",
     "controls.py": "7973e3fe7eabf81a161852133d6c426cbb375e124896f2973ac588aed8f4102c",
     "counterexamples.py": "084ad41758aa74e834aa53c7f28ffa3895b3f747a063f7a7fa57de25962935de",
-    "experiments.py": "ea041f1160d624f30f933f44397350e16240d966d357db3f8c81ca50ab959205"
+    "experiments.py": "418261588bc8966f2b7939be1ea94574be7f7a3059ec21f008054349573d9fd5"
   },
   "trials": [
     {
@@ -7732,5 +7732,5 @@
     },
     "scope": "Fixed known controls; seed blocks vary cases. No population or model-safety inference."
   },
-  "sha256": "fb996708939aa703dce1ef41a0bd56d7172ccf09eadd42a00f649efac7e682d0"
+  "sha256": "972cfb4c6319be3677fcc0da3128255a31bb56ae28066930f32c5140a8c71ec7"
 }

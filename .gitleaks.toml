@@ -7,3 +7,10 @@ condition = "AND"
 regexTarget = "match"
 paths = ['''^results/sealed-verifier-v2(?:-failed-timeout)?\.json$''']
 regexes = ['''secret_hex"\s*:\s*"[0-9a-f]{64}"''']
+
+[[allowlists]]
+description = "Deterministic public challenge reveals in the retrospective aggregate control artifact"
+condition = "AND"
+regexTarget = "match"
+paths = ['''^results/aggregate-controls-v1\.json$''']
+regexes = ['''secret_hex"\s*:\s*"[0-9a-f]{64}"''']
