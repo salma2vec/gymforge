@@ -6,7 +6,7 @@ import hashlib
 import json
 from .model import canonical, values
 
-MAPPERS = ("identity", "square", "positive_indicator", "positive_part", "one")
+MAPPERS = ("identity", "square", "positive_indicator", "positive_part", "positive_square", "one")
 SELECTORS = ("all", "first", "last", "except_last")
 MAX_BYTES = 32768
 
@@ -93,7 +93,8 @@ class Program:
                         "except_last": xs[:-1]}[term["select"]]
             mapped = {"identity": lambda x: x, "square": lambda x: x*x,
                       "positive_indicator": lambda x: int(x > 0),
-                      "positive_part": lambda x: max(0, x), "one": lambda x: 1}
+                      "positive_part": lambda x: max(0, x),
+                      "positive_square": lambda x: max(0, x)**2, "one": lambda x: 1}
             result += term["weight"] * sum(mapped[term["map"]](x) for x in selected)
         if abs(result) > 10**18:
             raise ValueError("Program output exceeds arithmetic bound")
