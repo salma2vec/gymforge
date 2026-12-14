@@ -57,7 +57,8 @@ class Challenge:
         result = {"passed": sum(y == oracle(self._task.family, xs)
                                  for xs, y in zip(self._task.examples, outputs)),
                   "total": len(outputs), "outputs": outputs}
-        self._event("public_query", {"program_sha256": program.sha256, "result": result})
+        self._event("public_query", {"program_sha256": program.sha256,
+                                     "program": program.to_dict(), "result": result})
         return result
 
     def submit(self, submission_id: str, program: Program) -> dict:
